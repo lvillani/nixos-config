@@ -5,9 +5,6 @@
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     # All other inputs sorted alphabetically
-    agent-skills-nix.url = "github:Kyure-A/agent-skills-nix";
-    agent-skills-nix.inputs.nixpkgs.follows = "nixpkgs";
-
     blueprint.url = "github:numtide/blueprint";
     blueprint.inputs.nixpkgs.follows = "nixpkgs";
 

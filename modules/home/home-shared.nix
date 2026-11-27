@@ -16,10 +16,7 @@ let
 
 in
 {
-  imports = [
-    inputs.self.modules.common.nix-registry
-    inputs.agent-skills-nix.homeManagerModules.default
-  ];
+  imports = [ inputs.self.modules.common.nix-registry ];
 
   home.stateVersion = lib.mkDefault "26.05";
 
@@ -53,11 +50,15 @@ in
   };
 
   home.file = {
+    ".agents/skills" = {
+      source = pkgs.callPackage ../../packages/agent-skills.nix { };
+      recursive = true;
+    };
     ".config/fish" = {
       source = ../../files/fish;
       recursive = true;
     };
-    ".copilot/copilot-instructions.md".source = ../../files/agent-instructions.md;
+    ".copilot/copilot-instructions.md".source = ../../files/agents/AGENTS.md;
     ".copilot/settings.json".text = builtins.toJSON {
       includeCoAuthoredBy = false;
     };
@@ -100,38 +101,6 @@ in
   programs.home-manager.enable = true;
 
   programs.man.generateCaches = false;
-
-  programs.agent-skills.enable = true;
-  programs.agent-skills.skills.enableAll = [
-    "local"
-    "matt-engineering"
-    "matt-productivity"
-  ];
-  programs.agent-skills.sources =
-    let
-      mattSource =
-        (inputs.agent-skills-nix.lib.agent-skills.sourcesFromLock {
-          manifestsDir = ../../skills/registry;
-          lockFile = ../../skills/registry/sources.lock.json;
-        }).matt-pocock-skills;
-      forCategory =
-        category:
-        mattSource
-        // {
-          subdir = "${mattSource.subdir}/${category}";
-          filter.maxDepth = 1;
-        };
-    in
-    {
-      local.path = ../../skills/local;
-      matt-engineering = forCategory "engineering";
-      matt-productivity = forCategory "productivity";
-    };
-  programs.agent-skills.targets.agents = {
-    dest = ".agents/skills";
-    enable = true;
-    structure = "link";
-  };
 
   programs.direnv.enable = true;
   programs.direnv.nix-direnv.enable = true;
