@@ -7,7 +7,6 @@
 {
   imports = [
     inputs.self.modules.nixos-and-darwin.shared
-    "${inputs.nix-darwin-nh}/modules/programs/nh.nix"
   ];
 
   environment.systemPackages = with pkgs; [
