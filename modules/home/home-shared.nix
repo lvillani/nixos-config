@@ -37,16 +37,6 @@ in
     "org/gnome/desktop/peripherals/touchpad" = {
       natural-scroll = false;
     };
-    "org/gnome/settings-daemon/plugins/media-keys" = {
-      custom-keybindings = [
-        "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
-      ];
-    };
-    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
-      binding = "<Ctrl><Alt>t";
-      command = "ptyxis";
-      name = "Terminal";
-    };
   };
 
   home.file = {
@@ -88,7 +78,6 @@ in
       gnomeExtensions.appindicator
       gnomeExtensions.caffeine
       gradia
-      ptyxis
     ]
     ++ lib.optionals (isHomeManagerStandalone && pkgs.stdenv.hostPlatform.isLinux) [ socat ];
 
