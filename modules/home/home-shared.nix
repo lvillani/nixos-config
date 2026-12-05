@@ -161,6 +161,7 @@ in
     alias.b = "branch";
     alias.c = "commit";
     alias.caanr = "commit --all --amend --no-edit --reset-author";
+    alias.cae = "commit --allow-empty -m \"chore: initial commit\"";
     alias.canr = "commit --amend --no-edit --reset-author";
     alias.cl = "clean -dffx -e .idea -e .vscode -e .venv -e venv";
     alias.co = "checkout";
