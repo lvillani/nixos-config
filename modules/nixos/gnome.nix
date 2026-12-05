@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, pkgs, ... }:
 {
   imports = [ inputs.self.nixosModules.base ];
 
@@ -15,6 +15,25 @@
   networking.networkmanager.enable = true;
 
   services.desktopManager.gnome.enable = true;
+
+  # Keep GNOME Shell only, without the application suites.
+  services.gnome.core-apps.enable = false;
+  services.gnome.core-developer-tools.enable = false;
+  services.gnome.games.enable = false;
+  environment.gnome.excludePackages = with pkgs; [
+    gnome-tour
+    gnome-user-docs
+  ];
+
+  # Selected GNOME apps, because core-apps is disabled.
+  environment.systemPackages = with pkgs; [
+    gnome-calculator
+    gnome-characters
+    gnome-console
+    loupe # Image viewer
+    nautilus # File manager
+    papers # Document viewer
+  ];
 
   services.displayManager.autoLogin.enable = true;
   services.displayManager.autoLogin.user = "user";
