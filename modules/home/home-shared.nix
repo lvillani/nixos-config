@@ -37,6 +37,10 @@ in
     "org/gnome/desktop/peripherals/touchpad" = {
       natural-scroll = false;
     };
+    # Terminate Xwayland when the last X11 client exits (GNOME 51+ schema).
+    "org/gnome/mutter/experimental" = {
+      autoclose-xwayland = true;
+    };
   };
 
   home.file = {
