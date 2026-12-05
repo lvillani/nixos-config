@@ -41,6 +41,9 @@ in
     "org/gnome/mutter/experimental" = {
       autoclose-xwayland = true;
     };
+    "org/gnome/shell/extensions/caffeine" = {
+      show-indicator = "always";
+    };
   };
 
   home.file = {
