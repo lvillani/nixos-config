@@ -124,6 +124,9 @@ in
     p1 = "ping 1.1.1.1";
     p8 = "ping 8.8.8.8";
 
+    ip4 = "curl -4 https://icanhazip.com";
+    ip6 = "curl -6 https://icanhazip.com";
+
     docker-here = "docker run --rm -it -v (pwd):(pwd) -w (pwd)";
     docker-here2 = "docker run --rm -it -v (pwd):(pwd) -w (pwd) -u (id -u):(id -g)";
     nrp = "nix run path:.";
