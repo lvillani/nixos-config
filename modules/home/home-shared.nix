@@ -81,6 +81,7 @@ in
     ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
       gnomeExtensions.appindicator
       gnomeExtensions.caffeine
+      gnomeExtensions.ddterm
       gradia
     ]
     ++ lib.optionals (isHomeManagerStandalone && pkgs.stdenv.hostPlatform.isLinux) [ socat ];
