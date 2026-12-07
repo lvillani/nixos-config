@@ -18,7 +18,7 @@ in
 {
   imports = [ inputs.self.modules.common.nix-registry ];
 
-  home.stateVersion = lib.mkDefault "26.05";
+  home.stateVersion = lib.mkDefault "26.11";
 
   dconf.settings = {
     "org/gnome/desktop/input-sources" = {
