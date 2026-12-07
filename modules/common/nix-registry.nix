@@ -1,14 +1,24 @@
 { inputs, ... }:
 {
-  nix.registry.nixpkgs.flake = inputs.nixpkgs;
-  nix.registry.nixpkgs-unstable.flake = inputs.nixpkgs-unstable;
-
-  nix.registry.n.to = {
-    type = "indirect";
-    id = "nixpkgs";
-  };
-  nix.registry.nu.to = {
-    type = "indirect";
-    id = "nixpkgs-unstable";
+  nix.registry = {
+    nixpkgs = {
+      flake = inputs.nixpkgs;
+    };
+    nixpkgs-unstable = {
+      flake = inputs.nixpkgs-unstable;
+    };
+    # Aliases to the above
+    n = {
+      to = {
+        type = "indirect";
+        id = "nixpkgs";
+      };
+    };
+    nu = {
+      to = {
+        type = "indirect";
+        id = "nixpkgs-unstable";
+      };
+    };
   };
 }
