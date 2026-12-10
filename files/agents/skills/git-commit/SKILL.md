@@ -1,26 +1,35 @@
 ---
 name: git-commit
-description: Read this before you make a git commit.
+description: Write a git commit message in the repo's own style. Read before any commit, amend, or message rewrite.
 ---
 
-# Purpose
+# Make the commit
 
-This guide tells you how to write good git commit messages. It also tells you
-how to match the style the repo already uses.
-
-# Check the repo's commit style first
-
-Before you write a commit, look at how the repo writes its commits.
-
-1. Run `git log -n 25 --pretty=format:%s`.
-2. Read the subjects of the last 25 commits.
-3. If they use Conventional Commits, use that style.
-4. If they do not, copy the style you see. Match the casing, the punctuation,
-   the prefix, and the usual message length.
+1. Read the change. Run `git status` and `git diff`. Done when you can name every
+   changed file and the reason for its change.
+2. Find the repo's style. Run `git log -n 25 --pretty=format:%s` and read the subjects.
+   Done when you can state the prefix, the casing, the usual subject length, and whether
+   the repo writes bodies.
+3. Pick the format. When the subjects follow `<type>[scope][!]: <subject>`, use
+   [Conventional Commits](#conventional-commits) below. When they do not, copy the style
+   you found.
+4. Stage. With file paths or globs from the user, stage only those files. Without them,
+   stage every changed file. Done when `git diff --cached --stat` lists exactly the
+   files this commit must hold.
+5. Ask before you commit when a staged change is unclear, or when the staged changes
+   serve more than one purpose. The user's words guide the message. The user's paths
+   limit the stage.
+6. Write the subject on one line, at any length. Use lowercase after the prefix. End it
+   without a period. Match the length and the punctuation of the repo's subjects.
+7. Add a body only when the subject cannot carry the reason. Wrap the body at 72
+   characters. State what changed and why. Add no trailers, such as `Signed-off-by`,
+   unless the repo already uses them.
+8. Commit with `git commit -m "<subject>" -m "<body>"`.
+9. Check the commit. Run `git log -1 --stat`. Done when the subject is one line and the
+   file list matches the files you staged.
+10. Push only when the user asks.
 
 # Conventional Commits
-
-This is the format:
 
 ```
 <type>[optional scope][optional !]: <description>
@@ -30,7 +39,7 @@ This is the format:
 [optional footer(s)]
 ```
 
-More info: https://www.conventionalcommits.org/en/v1.0.0/
+Full specification: https://www.conventionalcommits.org/en/v1.0.0/
 
 ## Types
 
@@ -50,35 +59,10 @@ More info: https://www.conventionalcommits.org/en/v1.0.0/
 
 ## Scope
 
-The scope is optional. It is a short word that names the part of the code you
-changed. Put it in parentheses. Use a scope the repo already uses when you can.
+The scope is optional. It is a short word in parentheses that names the part of the code
+you changed. Prefer a scope the repo already uses.
 
 ## Breaking changes
 
-Add `!` after the type or scope to show a breaking change. You can add a
-`BREAKING CHANGE:` footer with more detail.
-
-# How to make a commit
-
-1. Run `git status` and `git diff` to see what changed.
-2. Check the commit style. See "Check the repo's commit style first" above.
-3. If you were given file paths or globs, stage only those files. Otherwise,
-   stage all the changed files.
-4. If some changes are unclear or unrelated, ask the user before committing.
-5. Write the message in the style you found. Keep the subject/title on one
-   line and never wrap it. Wrap every line of the body to 72 characters or
-   fewer.
-6. Commit with `git commit -m "<subject>"`. Add `-m "<body>"` if the subject is
-   not enough.
-7. Do not push unless the user asks.
-
-# Style notes
-
-- Never wrap the subject (title); keep it on one line. Wrap every line of the
-  body to 72 characters or fewer.
-- Use lowercase after the type prefix.
-- Do not end the subject with a period.
-- Use the body only when you need to explain what and why. Keep it short.
-- Do not add `Signed-off-by` or other trailers unless the repo requires them.
-- Treat what the user says as guidance. Their text shapes the message, and their
-  file paths limit what you stage.
+Add `!` after the type or the scope. Add a `BREAKING CHANGE:` footer when the detail
+does not fit in the subject.
