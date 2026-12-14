@@ -339,8 +339,10 @@ in
       "en"
       "it"
     ];
+    "telemetry.feedback.enabled" = false;
     "telemetry.telemetryLevel" = "off";
     "terminal.integrated.stickyScroll.enabled" = false;
+    "workbench.enableExperiments" = false;
     "workbench.startupEditor" = "none";
     "yaml.customTags" = [ "!reference sequence" ]; # GitLab CI !reference tag
   };
