@@ -1,0 +1,51 @@
+(version 1)
+(deny default)
+
+(define (home-subpath path)
+  (subpath (string-append (param "HOME") path)))
+
+;; Read-only access to system files, runtime data, and the Nix store.
+(allow file-read*
+  (literal "/")
+  (subpath "/System")
+  (subpath "/usr")
+  (subpath "/bin")
+  (subpath "/sbin")
+  (subpath "/Library")
+  (subpath "/Applications")
+  (subpath "/private/etc")
+  (subpath "/private/var/db")
+  (subpath "/private/var/run")
+  (subpath "/dev")
+  (subpath "/nix/store"))
+
+;; Allow path lookup without reading file contents outside allowed directories.
+(allow file-read-metadata)
+
+;; Allow reading downloaded files without allowing writes there.
+(allow file-read* (home-subpath "/Downloads"))
+
+;; Read/write user data, app internal storage, and temporary directories only.
+(allow file-read* file-write*
+  (home-subpath "/Documents/SolidCraft")
+  (home-subpath "/Library/Application Support/SolidCraft")
+  (home-subpath "/Library/Caches/io.tangencylabs.solidcraft")
+  (home-subpath "/Library/Caches/SolidCraft")
+  (home-subpath "/Library/Saved Application State/io.tangencylabs.solidcraft.savedState")
+  (subpath "/private/tmp")
+  (subpath "/private/var/folders"))
+
+;; Allow execution only of binaries in the SolidCraft app bundle.
+(allow process-exec
+  (subpath (param "APP")))
+(allow process-fork)
+
+(allow sysctl-read)
+(allow mach-lookup)
+(allow mach-register)
+(allow ipc-posix-shm)
+(allow iokit-open)
+
+;; Allow loopback-only server sockets for MCP and the control channel.
+(allow network-bind network-inbound (local ip "localhost:*"))
+(allow signal)

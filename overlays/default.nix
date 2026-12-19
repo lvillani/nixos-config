@@ -9,6 +9,8 @@ in
     inherit (prev) config;
   };
 
+  solidcraft = import ../packages/solidcraft.nix { pkgs = final; };
+
   # The bundled Copilot runtime dlopen()s libssl.so.3 by soname, but it has no DT_NEEDED
   # entry and NixOS has no /usr/lib. Without this, Copilot fails with "no supported OS
   # OpenSSL runtime" and MCP servers cannot start. Upstream fix:
