@@ -27,7 +27,8 @@ description: Write a git commit message in the repo's own style. Read before any
 8. Commit with `git commit -m "<subject>" -m "<body>"`.
 9. Check the commit. Run `git log -1 --stat`. Done when the subject is one line and the
    file list matches the files you staged.
-10. Push only when the user asks.
+10. Stop after the commit. Push only when the user asks for a push in the same task.
+    Done when `git log -1` shows the new commit.
 
 # Conventional Commits
 
