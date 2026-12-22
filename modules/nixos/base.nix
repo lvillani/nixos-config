@@ -8,6 +8,7 @@
   imports = [ inputs.self.modules.nixos-and-darwin.shared ];
 
   boot.kernel.sysctl."kernel.sysrq" = 1;
+
   boot.kernelParams = [ "quiet" ];
 
   boot.loader.systemd-boot.enable = true;
@@ -18,11 +19,11 @@
   documentation.man.cache.enable = false;
   documentation.man.cache.generateAtRuntime = false;
 
-  networking.nftables.enable = true;
-
   networking.firewall.filterForward = true;
   networking.firewall.logRefusedPackets = true;
   networking.firewall.logReversePathDrops = true;
+
+  networking.nftables.enable = true;
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 
