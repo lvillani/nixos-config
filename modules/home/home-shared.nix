@@ -77,6 +77,7 @@ in
       nh
       nixd
       nixfmt
+      ripgrep
       shellcheck
       shfmt
       tig
@@ -86,13 +87,12 @@ in
       gnomeExtensions.caffeine
       gnomeExtensions.ddterm
       gradia
-    ]
-    ++ lib.optionals (isHomeManagerStandalone && pkgs.stdenv.hostPlatform.isLinux) [ socat ];
+    ];
 
   nix.package = lib.mkDefault pkgs.nix;
   nix.settings.experimental-features = [
-    "nix-command"
     "flakes"
+    "nix-command"
   ];
 
   programs.home-manager.enable = true;
@@ -101,8 +101,6 @@ in
 
   programs.direnv.enable = true;
   programs.direnv.nix-direnv.enable = true;
-
-  programs.distrobox.enable = pkgs.stdenv.hostPlatform.isLinux;
 
   programs.firefox.enable = pkgs.stdenv.hostPlatform.isLinux;
   programs.firefox.policies.ExtensionSettings =
@@ -222,8 +220,6 @@ in
 
   programs.go.enable = true;
   programs.go.telemetry.mode = "off";
-
-  programs.htop.enable = true;
 
   programs.nh.clean.enable = isHomeManagerStandalone;
   programs.nh.clean.extraArgs = "--optimise";
@@ -356,8 +352,6 @@ in
       command = "workbench.action.toggleMaximizedAuxiliaryBar";
     }
   ];
-
-  services.podman.enable = pkgs.stdenv.hostPlatform.isLinux;
 
   targets.genericLinux.enable = isHomeManagerStandalone;
 }

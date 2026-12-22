@@ -3,21 +3,23 @@
   imports = [ inputs.self.modules.common.nix-registry ];
 
   environment.systemPackages = with pkgs; [
+    btop
     htop
   ];
 
   nix.channel.enable = false;
+
   nix.settings.keep-outputs = true;
   nix.settings.experimental-features = [
-    "nix-command"
     "flakes"
+    "nix-command"
   ];
-
-  time.timeZone = "Europe/Rome";
 
   programs.fish.enable = true;
 
-  programs.nh.enable = true;
   programs.nh.clean.enable = true;
   programs.nh.clean.extraArgs = "--optimise";
+  programs.nh.enable = true;
+
+  time.timeZone = "Europe/Rome";
 }

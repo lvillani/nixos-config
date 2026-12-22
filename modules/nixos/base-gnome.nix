@@ -16,6 +16,11 @@
 
   services.desktopManager.gnome.enable = true;
 
+  services.displayManager.gdm.enable = true;
+
+  services.displayManager.autoLogin.enable = true;
+  services.displayManager.autoLogin.user = "user";
+
   # Keep GNOME Shell only, without the application suites.
   services.gnome.core-apps.enable = false;
   services.gnome.core-developer-tools.enable = false;
@@ -25,22 +30,19 @@
     gnome-user-docs
   ];
 
-  # Selected GNOME apps, because core-apps is disabled.
+  # Re-add selected GNOME apps, because core-apps is disabled.
   environment.systemPackages = with pkgs; [
     gnome-calculator
     gnome-characters
     gnome-console
+    gnome-disk-utility
     loupe # Image viewer
     nautilus # File manager
     papers # Document viewer
   ];
 
-  services.displayManager.autoLogin.enable = true;
-  services.displayManager.autoLogin.user = "user";
-  services.displayManager.gdm.enable = true;
-
-  services.pipewire.enable = true;
   services.pipewire.alsa.enable = true;
+  services.pipewire.enable = true;
   services.pipewire.pulse.enable = true;
 
   users.users.user.extraGroups = [ "networkmanager" ];
